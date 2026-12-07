@@ -1,0 +1,14 @@
+D:\Programmation\C#\Assistant_Projet\bin\Debug\net9.0\Assistant_Projet.exe
+D:\Programmation\C#\Assistant_Projet\bin\Debug\net9.0\Assistant_Projet.deps.json
+D:\Programmation\C#\Assistant_Projet\bin\Debug\net9.0\Assistant_Projet.runtimeconfig.json
+D:\Programmation\C#\Assistant_Projet\bin\Debug\net9.0\Assistant_Projet.dll
+D:\Programmation\C#\Assistant_Projet\bin\Debug\net9.0\Assistant_Projet.pdb
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\Assistant_Projet.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\Assistant_Projet.AssemblyInfoInputs.cache
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\Assistant_Projet.AssemblyInfo.cs
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\Assistant_Projet.csproj.CoreCompileInputs.cache
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\Assistant_Projet.dll
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\refint\Assistant_Projet.dll
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\Assistant_Projet.pdb
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\Assistant_Projet.genruntimeconfig.cache
+D:\Programmation\C#\Assistant_Projet\obj\Debug\net9.0\ref\Assistant_Projet.dll
