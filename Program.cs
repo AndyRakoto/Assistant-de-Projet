@@ -19,26 +19,62 @@ public class Tache
 
 public class Program
 {
-    public static void LectureFichier(List<Tache>T)
+    public static string[] Extension()
     {
-
+        string[] s = [];
+        string fichier_extension = @"D:\Programmation\C#\Assistant_Projet\extension.csv";
+        string[] extension = File.ReadAllLines(fichier_extension);
+        foreach(string line in extension)
+        {
+            s = line.Split(",");    
+        }
         string cheminDossier = @"D:\Programmation\C#\Assistant_Projet\";
-            string[] fichiersTexte = Directory.GetFiles(cheminDossier, "*.txt");
-            foreach (string fichier in fichiersTexte)
+        List<string> Dossier_Exception = [
+            "bin","node_modules","obj",".git","vendor"
+        ];
+        var liste_fichier = Directory.EnumerateFiles(cheminDossier, "*",SearchOption.AllDirectories);
+        List<string> fichiersRetenus = new List<string>();
+        foreach (var lien in liste_fichier)
+        {
+            bool retenu = true;
+            foreach (string morceau in (lien.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)))
             {
-                string[] lignes = File.ReadAllLines(fichier);
-                foreach (Tache tache in T)
+               
+                foreach (string dossier in Dossier_Exception)
                 {
-                    string motif = tache.Reference + ": Done";
-                    foreach (string ligne in lignes)
+                    if(string.Equals(morceau, dossier, StringComparison.OrdinalIgnoreCase))
                     {
-                        if (ligne.Contains(motif, StringComparison.OrdinalIgnoreCase))
-                        {
-                            tache.EstTermine = true;
-                            break;
-                        }
+                        retenu = false;
+                        break;     
                     }
                 }
+            }
+            if(retenu && s.Contains(Path.GetExtension(lien)))
+            {
+                fichiersRetenus.Add(lien);
+            }
+
+        }
+        return fichiersRetenus.ToArray();
+    }
+    public static void LectureFichier(List<Tache>T)
+    {
+        string[] fichiersTexte = Extension();
+        foreach (string fichier in fichiersTexte)
+        {
+            string[] lignes = File.ReadAllLines(fichier);
+            foreach (Tache tache in T)
+            {
+                string motif = tache.Reference + ": Done";
+                foreach (string ligne in lignes)
+                {
+                    if (ligne.Contains(motif, StringComparison.OrdinalIgnoreCase))
+                    {
+                        tache.EstTermine = true;
+                        break;
+                    }
+                }
+            }
             }
     }
 
@@ -120,15 +156,20 @@ public class Program
     public static void Sauvegarde(List<Tache>T)
     {
         List<string> Lignes = [];
-        string chemin =  @"D:\Programmation\C#\Assistant_Projet\data.csv";
-        File.WriteAllLines(chemin, Lignes);
-            Console.WriteLine("Sauvegarde trouvé écrasez?(O/N)");
-            string? reponse = Console.ReadLine();
-            if (reponse == "O"){
-                foreach (Tache tache in T){
+        foreach (Tache tache in T){
                     Lignes.Add(tache.Nom+","+tache.Reference+","+tache.EstTermine);
                 }
+        string chemin =  @"D:\Programmation\C#\Assistant_Projet\data.csv";
+        if (File.Exists(chemin)){
+            Console.WriteLine("Sauvegarde trouvé écrasez?(O/N)");
+            string? reponse = Console.ReadLine();
+            if (reponse?.ToUpper() == "O"){
                 File.WriteAllLines(chemin, Lignes);
+            }
+            }
+            else
+            {
+                File.WriteAllLines(chemin, Lignes);   
             }
     }
 
@@ -137,12 +178,13 @@ public class Program
         while (true)
                    {
                         Console.WriteLine("1.Ajouter , 2.Afficher, 3.Sauvegarder,4.exit");
-                        int? s = int.Parse(Console.ReadLine());
+                        int.TryParse(Console.ReadLine(),out int choix);
+                        int s = choix;
                         if( s == 1)
                         {
                             Console.WriteLine("Nom du Tache");
                             string a = Console.ReadLine();
-                            Console.WriteLine("Nom du Tache");
+                            Console.WriteLine("Ref du Tache");
                             string b = Console.ReadLine();
                             Tache ts = new Tache (a,b);
                             T.Add(ts);
